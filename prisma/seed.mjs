@@ -3,7 +3,13 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+const onlyIfEmpty = process.argv.includes("--if-empty");
+
 async function main() {
+  if (onlyIfEmpty && (await prisma.market.count()) > 0) {
+    console.log("Base déjà remplie, seed ignoré");
+    return;
+  }
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
   await prisma.product.deleteMany();
