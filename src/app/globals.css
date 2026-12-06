@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marine: #0f1f3d;
+  --color-marine-soft: #1b2f57;
+  --color-rouge: #d62828;
+  --color-rouge-dark: #b01e1e;
+  --color-fond: #f7f7f5;
+  --color-gris: #5b6472;
+  --color-trait: #e5e7eb;
+  --color-ok: #2f7d3a;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Archivo Black", system-ui, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-marine);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.photo {
+  background-color: #e8ebf0;
+  background-image: repeating-linear-gradient(135deg, rgba(15, 31, 61, 0.06) 0 12px, transparent 12px 24px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+.btn-rouge {
+  background: var(--color-rouge);
+  color: #fff;
+}
+.btn-rouge:hover {
+  background: var(--color-rouge-dark);
+}
+.btn-ligne {
+  border: 1.5px solid currentColor;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.champ {
+  width: 100%;
+  border: 1px solid var(--color-trait);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+}
+.champ:focus {
+  outline: 2px solid var(--color-marine);
+  outline-offset: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rouge);
+  outline-offset: 2px;
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

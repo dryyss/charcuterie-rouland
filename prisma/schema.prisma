@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Market {
+  id        String   @id @default(cuid())
+  name      String
+  city      String
+  address   String
+  weekday   Int // 0 = dimanche ... 6 = samedi
+  startTime String // "07:30"
+  endTime   String // "13:00"
+  active    Boolean  @default(true)
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  position Int       @default(0)
+  products Product[]
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String      @default("")
+  priceCents  Int
+  unit        String      @default("pièce") // pièce, kg, 100 g, part
+  imageUrl    String?
+  isHoliday   Boolean     @default(false)
+  featured    Boolean     @default(false)
+  stock       Int? // null = illimité
+  active      Boolean     @default(true)
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id])
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  READY
+  PICKED_UP
+  CANCELLED
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  number          Int         @unique @default(autoincrement())
+  customerName    String
+  customerPhone   String
+  customerEmail   String
+  marketId        String
+  market          Market      @relation(fields: [marketId], references: [id])
+  pickupDate      String // "2026-12-24", date locale Europe/Paris
+  status          OrderStatus @default(PENDING)
+  totalCents      Int
+  isHoliday       Boolean     @default(false)
+  stripeSessionId String?     @unique
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  productName    String
+  quantity       Int
+  unitPriceCents Int
+}
+
+model CateringRequest {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  eventDate String
+  guests    Int
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SmsSubscriber {
+  id          String   @id @default(cuid())
+  phone       String   @unique
+  firstName   String?
+  consentedAt DateTime @default(now())
+}
