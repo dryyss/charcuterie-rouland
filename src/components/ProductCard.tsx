@@ -1,7 +1,8 @@
 "use client";
 
 import { useCart } from "./cart";
-import { euros } from "@/lib/format";
+import { euros, perUnit } from "@/lib/format";
+import { Photo } from "./Photo";
 
 export type ProductView = {
   id: string;
@@ -14,40 +15,42 @@ export type ProductView = {
   stock: number | null;
 };
 
-export function ProductCard({ p, disabled }: { p: ProductView; disabled?: boolean }) {
-  const { add, lines } = useCart();
+/** Un produit « au comptoir » : photo, étiquette ardoise piquée dessus, bouton d'ajout. */
+export function ProductCard({ p, image, disabled }: { p: ProductView; image: string | null; disabled?: boolean }) {
+  const { add, setQty, lines } = useCart();
   const inCart = lines.find((l) => l.productId === p.id)?.qty ?? 0;
   const soldOut = p.stock !== null && p.stock <= 0;
+  const max = p.stock ?? 50;
+
   return (
-    <article className="border border-trait rounded-2xl overflow-hidden bg-white flex flex-col">
-      {p.imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.imageUrl} alt={p.name} className="aspect-[4/3] w-full object-cover" />
-      ) : (
-        <div className="photo aspect-[4/3]" role="img" aria-label={`Emplacement photo : ${p.name}`} />
-      )}
-      <div className="p-5 flex flex-col gap-2 flex-1">
-        <div className="flex justify-between gap-3 items-baseline">
-          <h3 className="font-semibold text-lg leading-snug">{p.name}</h3>
-          <p className="text-rouge font-bold whitespace-nowrap">
-            {euros(p.priceCents)}
-            <span className="text-gris font-normal text-sm"> / {p.unit}</span>
-          </p>
+    <article className="group flex flex-col">
+      <div className="relative">
+        <Photo src={image} alt={p.name} className="aspect-square rounded-[4px]" sizes="(min-width:1024px) 360px, (min-width:640px) 50vw, 100vw" />
+        <div className="ardoise absolute -bottom-5 right-3 rotate-[-4deg] px-3 pt-1 pb-0.5 !border-4 text-center leading-none">
+          <span className="craie text-[28px]">{euros(p.priceCents).replace(/\s?€/, "")}€</span>
+          <span className="craie block text-base text-craie/80">{perUnit(p.unit)}</span>
         </div>
-        <p className="text-gris text-[15px] flex-1">{p.description}</p>
         {p.stock !== null && (
-          <p className={`text-sm font-semibold ${soldOut ? "text-rouge" : "text-ok"}`}>
-            {soldOut ? "Épuisé" : `Plus que ${p.stock} disponibles`}
+          <p className={`absolute top-3 left-3 rounded-[3px] px-2 py-1 text-sm font-bold ${soldOut ? "bg-rouge text-white" : "bg-white text-marine"}`}>
+            {soldOut ? "Épuisé" : `Reste ${p.stock}`}
           </p>
         )}
-        <button
-          disabled={disabled || soldOut}
-          onClick={() => add({ productId: p.id, name: p.name, priceCents: p.priceCents, unit: p.unit, isHoliday: p.isHoliday })}
-          className="btn btn-ligne mt-2 hover:bg-marine hover:text-white"
-        >
-          {inCart > 0 ? `Ajouté (${inCart}) · ajouter encore` : "Ajouter à ma précommande"}
-        </button>
       </div>
+      <h3 className="font-bold text-xl mt-7 leading-tight">{p.name}</h3>
+      <p className="text-gris mt-1 flex-1">{p.description}</p>
+      {inCart === 0 ? (
+        <button disabled={disabled || soldOut}
+          onClick={() => add({ productId: p.id, name: p.name, priceCents: p.priceCents, unit: p.unit, isHoliday: p.isHoliday })}
+          className="btn btn-marine mt-4 w-full">
+          {soldOut ? "Plus disponible" : "Mettre de côté"}
+        </button>
+      ) : (
+        <div className="mt-4 flex items-center justify-between rounded-[4px] bg-jambon-pale px-2 py-1.5" aria-live="polite">
+          <button onClick={() => setQty(p.id, inCart - 1)} aria-label={`Retirer un ${p.name}`} className="w-10 h-10 rounded-[3px] bg-white font-bold text-lg">−</button>
+          <span className="font-bold">{inCart} mis de côté</span>
+          <button onClick={() => setQty(p.id, Math.min(max, inCart + 1))} disabled={inCart >= max} aria-label={`Ajouter un ${p.name}`} className="w-10 h-10 rounded-[3px] bg-white font-bold text-lg disabled:opacity-40">+</button>
+        </div>
+      )}
     </article>
   );
 }

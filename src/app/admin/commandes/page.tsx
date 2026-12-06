@@ -27,7 +27,7 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
       <div className="flex justify-between items-center gap-4 flex-wrap no-print">
-        <h1 className="font-display text-4xl">Commandes</h1>
+        <h1 className="enseigne uppercase text-4xl">Commandes</h1>
         <div className="flex gap-3">
           <PrintButton />
           <form action={logout}><button className="btn btn-ligne !py-2 text-sm">Déconnexion</button></form>
@@ -49,7 +49,7 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
       {selectedDate && <p className="mt-6 text-xl font-semibold capitalize">Retrait du {longDate(selectedDate)} · {orders.length} commande(s)</p>}
 
       {totals.size > 0 && (
-        <section className="mt-6 bg-fond rounded-2xl p-6">
+        <section className="mt-6 bg-jambon-pale rounded-[4px] p-6">
           <h2 className="font-semibold text-lg">À préparer</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 mt-3">
             {[...totals.entries()].map(([name, q]) => <li key={name} className="flex justify-between border-b border-trait py-1"><span>{name}</span><strong>{q}</strong></li>)}
@@ -60,9 +60,9 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
       <div className="mt-6 grid gap-3">
         {orders.length === 0 && <p className="text-gris">Aucune commande payée pour cette sélection.</p>}
         {orders.map((o) => (
-          <article key={o.id} className="border border-trait rounded-2xl p-5 grid md:grid-cols-[1fr_1.4fr_auto] gap-4 break-inside-avoid">
+          <article key={o.id} className="border border-trait rounded-[4px] p-5 grid md:grid-cols-[1fr_1.4fr_auto] gap-4 break-inside-avoid">
             <div>
-              <p className="font-display text-xl">{orderRef(o.number)}</p>
+              <p className="enseigne uppercase text-xl">{orderRef(o.number)}</p>
               <p className="font-medium">{o.customerName}</p>
               <p className="text-sm text-gris">{o.customerPhone}</p>
               <p className="text-sm text-gris">{o.market.city}{o.isHoliday && <span className="ml-2 text-rouge font-semibold">Fêtes</span>}</p>
@@ -72,7 +72,7 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
               <li className="font-semibold mt-1">{euros(o.totalCents)} · payé en ligne</li>
             </ul>
             <div className="flex md:flex-col gap-2 items-start md:items-end">
-              <span className="text-sm rounded-full px-3 py-1 bg-fond">{LABELS[o.status]}</span>
+              <span className="text-sm rounded-full px-3 py-1 bg-jambon-pale">{LABELS[o.status]}</span>
               {NEXT[o.status] && (
                 <form action={setOrderStatus} className="no-print">
                   <input type="hidden" name="id" value={o.id} />

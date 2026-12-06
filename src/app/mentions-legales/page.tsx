@@ -3,7 +3,7 @@ export const metadata = { title: "Mentions légales et CGV" };
 export default function Mentions() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-12 space-y-6 text-[15px] leading-relaxed">
-      <h1 className="font-display text-4xl">Mentions légales et conditions de vente</h1>
+      <h1 className="enseigne uppercase text-4xl">Mentions légales et conditions de vente</h1>
       <section>
         <h2 className="font-semibold text-lg">Éditeur</h2>
         <p>Charcuterie Rouland · [Forme juridique] · [Nom du gérant] · [Adresse] · SIRET [à compléter] · [Téléphone] · [Email]</p>

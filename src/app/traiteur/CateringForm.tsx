@@ -6,11 +6,11 @@ import { requestCatering } from "@/app/actions";
 export function CateringForm() {
   const [state, action, pending] = useActionState(requestCatering, null);
   if (state?.ok) {
-    return <div className="bg-fond rounded-3xl p-10"><p className="font-display text-2xl">Merci !</p><p className="text-gris mt-2">{state.message}</p></div>;
+    return <div className="bg-jambon-pale rounded-[4px] p-10"><p className="enseigne uppercase text-2xl">Merci !</p><p className="text-gris mt-2">{state.message}</p></div>;
   }
   const field = "block text-sm font-medium mb-1.5";
   return (
-    <form action={action} className="bg-fond rounded-3xl p-6 md:p-8 grid gap-4">
+    <form action={action} className="bg-jambon-pale rounded-[4px] p-6 md:p-8 grid gap-4">
       <div><label htmlFor="name" className={field}>Nom</label><input id="name" name="name" required className="champ" /></div>
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="phone" className={field}>Téléphone</label><input id="phone" name="phone" type="tel" required className="champ" /></div>

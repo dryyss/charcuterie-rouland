@@ -17,8 +17,8 @@ export function Checkout({ markets, defaultMarket }: { markets: MarketOption[]; 
 
   if (lines.length === 0) {
     return (
-      <div className="mt-10 bg-fond rounded-3xl p-10 text-center">
-        <p className="font-display text-2xl">Votre précommande est vide</p>
+      <div className="mt-10 bg-jambon-pale rounded-[4px] p-10 text-center">
+        <p className="enseigne uppercase text-2xl">Votre précommande est vide</p>
         <div className="flex gap-3 justify-center mt-6 flex-wrap">
           <Link href="/produits" className="btn btn-rouge">Voir les produits</Link>
           <Link href="/fetes" className="btn btn-ligne">Produits des fêtes</Link>
@@ -56,8 +56,8 @@ export function Checkout({ markets, defaultMarket }: { markets: MarketOption[]; 
   return (
     <div className="mt-10 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-start">
       <form action={submit} className="grid gap-6">
-        <fieldset className="border border-trait rounded-2xl p-6 grid gap-4">
-          <legend className="font-display text-xl px-2">1. Où et quand ?</legend>
+        <fieldset className="border border-trait rounded-[4px] p-6 grid gap-4">
+          <legend className="enseigne uppercase text-xl px-2">1. Où et quand ?</legend>
           <div>
             <label htmlFor="market" className={field}>Marché de retrait</label>
             <select id="market" className="champ" value={marketId} onChange={(e) => { setMarketId(e.target.value); setPickupDate(markets.find((m) => m.id === e.target.value)?.dates[0] ?? ""); }}>
@@ -77,8 +77,8 @@ export function Checkout({ markets, defaultMarket }: { markets: MarketOption[]; 
           </div>
         </fieldset>
 
-        <fieldset className="border border-trait rounded-2xl p-6 grid gap-4">
-          <legend className="font-display text-xl px-2">2. Vos coordonnées</legend>
+        <fieldset className="border border-trait rounded-[4px] p-6 grid gap-4">
+          <legend className="enseigne uppercase text-xl px-2">2. Vos coordonnées</legend>
           <div><label htmlFor="name" className={field}>Nom et prénom</label><input id="name" name="name" required autoComplete="name" className="champ" /></div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div><label htmlFor="phone" className={field}>Téléphone</label><input id="phone" name="phone" type="tel" required autoComplete="tel" className="champ" /></div>
@@ -90,8 +90,8 @@ export function Checkout({ markets, defaultMarket }: { markets: MarketOption[]; 
         <button disabled={pending || !pickupDate} className="btn btn-rouge text-lg">{pending ? "Redirection vers le paiement…" : `3. Payer ${euros(totalCents)}`}</button>
       </form>
 
-      <aside className="bg-fond rounded-2xl p-6 lg:sticky lg:top-28">
-        <p className="font-display text-xl">Mon panier</p>
+      <aside className="bg-jambon-pale rounded-[4px] p-6 lg:sticky lg:top-28">
+        <p className="enseigne uppercase text-xl">Mon panier</p>
         <ul className="mt-4 divide-y divide-trait">
           {lines.map((l) => (
             <li key={l.productId} className="py-3 flex justify-between gap-3 items-center">

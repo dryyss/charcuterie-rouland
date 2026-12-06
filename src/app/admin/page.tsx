@@ -7,7 +7,7 @@ export default function AdminLogin() {
   const [state, action, pending] = useActionState(login, null);
   return (
     <div className="mx-auto max-w-sm px-5 py-20">
-      <h1 className="font-display text-3xl">Espace gérant</h1>
+      <h1 className="enseigne uppercase text-3xl">Espace gérant</h1>
       <form action={action} className="mt-8 grid gap-4">
         <div>
           <label htmlFor="password" className="block text-sm font-medium mb-1.5">Mot de passe</label>
